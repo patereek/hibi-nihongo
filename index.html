@@ -84,7 +84,7 @@ summary{cursor:pointer;color:var(--green)}
     const start=old.indexOf('id='+id+' '), endMarker=old.indexOf('id='+id+'>');
     const at=start<0?endMarker:endMarker<0?start:Math.min(start,endMarker);
     if(at<0)throw Error(id);
-    const begin=old.indexOf('>',at)+1,end=old.indexOf('</script>',begin);
+    const begin=old.indexOf('>',at)+1,end=old.indexOf('</'+'script>',begin);
     if(!begin||end<begin)throw Error(id);
     const node=document.createElement('script');node.type='application/json';node.id=id;node.textContent=old.slice(begin,end);
     document.body.appendChild(node);
