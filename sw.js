@@ -1,7 +1,7 @@
 const root = new URL('./',self.location.href);
 const key = 'hibi:'+root.pathname+':';
-const cacheName = key+'v080-fixloader-20261223';
-const paths=['index.html','app-v08.js','legacy-v071.data','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const cacheName = key+'v081-quiz-20261223';
+const paths=['index.html','app-v081.js','legacy-v071.data','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const link=p=>new URL(p,root).href;
 self.addEventListener('install', e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
