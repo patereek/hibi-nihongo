@@ -1,7 +1,7 @@
 const root = new URL('./',self.location.href);
 const key = 'hibi:'+root.pathname+':';
-const cacheName = key+'b5d3f7cc0813ef';
-const paths=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const cacheName = key+'v080-718dd7df34';
+const paths=['index.html','app-v08.js','legacy-v071.data','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const link=p=>new URL(p,root).href;
 self.addEventListener('install', e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
@@ -19,7 +19,9 @@ self.addEventListener('fetch',e=>{
  // The separate course feed always uses the network. The app retains verified courses.
  if(!paths.includes(p))return;
  e.respondWith((async()=>{
-   const response=await (await caches.open(cacheName)).match(link(p));
+   const cache=await caches.open(cacheName);
+   if(p==='index.html'){try{const net=await fetch(e.request,{cache:'no-store'});if(net.ok)return net;}catch{}}
+   const response=await cache.match(link(p));
    return response||fetch(e.request);
  })());
 });
